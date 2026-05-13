@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Share2Learn.Views.BookingSentPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    NavigationPage.HasNavigationBar="False"
+    BackgroundColor="#F5F5F0">
+
+    <VerticalStackLayout
+        VerticalOptions="Center"
+        HorizontalOptions="Center"
+        Spacing="20"
+        Padding="40,0">
+
+        <Border
+            BackgroundColor="#EEF0FF"
+            Stroke="Transparent"
+            StrokeShape="RoundRectangle 50"
+            HeightRequest="100"
+            WidthRequest="100"
+            HorizontalOptions="Center">
+            <Label
+                Text="✓"
+                FontSize="52"
+                TextColor="#5C52D5"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+        </Border>
+
+        <Label
+            Text="Booking Sent!"
+            FontSize="28"
+            FontAttributes="Bold"
+            TextColor="#1A1A1A"
+            HorizontalOptions="Center" />
+
+        <Label
+            Text="Your request has been sent to the mentor. It will appear confirmed once they approve it."
+            FontSize="15"
+            TextColor="#888"
+            HorizontalOptions="Center"
+            HorizontalTextAlignment="Center" />
+
+        <Button
+            Text="Back to Calendar"
+            Clicked="OnBackTapped"
+            BackgroundColor="#5C52D5"
+            TextColor="White"
+            CornerRadius="8"
+            HeightRequest="50"
+            Margin="0,16,0,0" />
+
+    </VerticalStackLayout>
+
+</ContentPage>

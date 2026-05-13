@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Share2Learn.Views.LandingPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+NavigationPage.HasNavigationBar="False"
+    BackgroundColor="White">
+
+    <Grid RowDefinitions="*, Auto">
+
+        <Image
+            Grid.Row="0"
+            Source="logo.png"
+            Aspect="AspectFit"
+            VerticalOptions="Center"
+            HorizontalOptions="Fill"
+            Margin="30" />
+
+        <VerticalStackLayout
+            Grid.Row="1"
+            Spacing="12"
+            Margin="30,0,30,60">
+
+            <Border
+                Stroke="#ccc"
+                StrokeShape="RoundRectangle 10"
+                StrokeThickness="1"
+                BackgroundColor="White">
+                <Button
+                    Text="Sign Up"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="#1A1A1A"
+                    BackgroundColor="Transparent"
+                    BorderWidth="0"
+                    HeightRequest="55"
+                    Command="{Binding NavigateToSignUpCommand}" />
+            </Border>
+
+            <Border
+                Stroke="#7B72E9"
+                StrokeShape="RoundRectangle 10"
+                StrokeThickness="1"
+                BackgroundColor="#7B72E9">
+                <Button
+                    Text="Sign In"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    BackgroundColor="Transparent"
+                    BorderWidth="0"
+                    HeightRequest="55"
+                    Command="{Binding NavigateToSignInCommand}" />
+            </Border>
+
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

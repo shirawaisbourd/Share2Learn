@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Share2Learn.Views.AddSlotPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    NavigationPage.HasNavigationBar="False"
+    BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" BackgroundColor="#5C52D5" Padding="22,52,22,24">
+            <Label
+                Text="Add Availability Slot"
+                TextColor="White"
+                FontSize="22"
+                FontAttributes="Bold" />
+        </VerticalStackLayout>
+
+        <!-- Scrollable form -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="22,20" Spacing="16">
+
+                <!-- Date (read-only) -->
+                <Label Text="DATE" FontSize="11" FontAttributes="Bold" TextColor="#999" />
+                <Label Text="{Binding SelectedDate}" FontSize="16" FontAttributes="Bold" TextColor="#1A1A1A" />
+
+                <!-- Subjects (expandable dropdown) -->
+                <Label Text="SUBJECTS" FontSize="11" FontAttributes="Bold" TextColor="#999" Margin="0,8,0,0" />
+                <Border BackgroundColor="#EBEBEB" Stroke="Transparent" StrokeShape="RoundRectangle 8" Padding="0">
+                    <VerticalStackLayout Spacing="0">
+                        <Grid ColumnDefinitions="*,Auto" Padding="12,10">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ToggleSubjectsCommand}" />
+                            </Grid.GestureRecognizers>
+                            <Label Grid.Column="0" Text="{Binding SubjectsDisplay}" FontSize="16" TextColor="#1A1A1A" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding SubjectsChevron}" FontSize="16" TextColor="#666" VerticalOptions="Center" />
+                        </Grid>
+                        <BoxView IsVisible="{Binding IsSubjectsExpanded}" HeightRequest="1" BackgroundColor="#D0D0D0" />
+                        <VerticalStackLayout
+                            IsVisible="{Binding IsSubjectsExpanded}"
+                            BindableLayout.ItemsSource="{Binding SubjectItems}"
+                            Padding="4,4,4,8">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="Auto,*" Padding="8,2">
+                                        <CheckBox
+                                            Grid.Column="0"
+                                            IsChecked="{Binding IsSelected}"
+                                            CheckedChanged="OnSubjectCheckedChanged"
+                                            Color="#5C52D5"
+                                            VerticalOptions="Center" />
+                                        <Label
+                                            Grid.Column="1"
+                                            Text="{Binding Name}"
+                                            FontSize="15"
+                                            TextColor="#1A1A1A"
+                                            VerticalOptions="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Grade levels (expandable dropdown) -->
+                <Label Text="OPEN TO GRADES" FontSize="11" FontAttributes="Bold" TextColor="#999" Margin="0,8,0,0" />
+                <Border BackgroundColor="#EBEBEB" Stroke="Transparent" StrokeShape="RoundRectangle 8" Padding="0">
+                    <VerticalStackLayout Spacing="0">
+                        <Grid ColumnDefinitions="*,Auto" Padding="12,10">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ToggleGradesCommand}" />
+                            </Grid.GestureRecognizers>
+                            <Label Grid.Column="0" Text="{Binding GradesDisplay}" FontSize="16" TextColor="#1A1A1A" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding GradesChevron}" FontSize="16" TextColor="#666" VerticalOptions="Center" />
+                        </Grid>
+                        <BoxView IsVisible="{Binding IsGradesExpanded}" HeightRequest="1" BackgroundColor="#D0D0D0" />
+                        <VerticalStackLayout
+                            IsVisible="{Binding IsGradesExpanded}"
+                            BindableLayout.ItemsSource="{Binding GradeItems}"
+                            Padding="4,4,4,8">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="Auto,*" Padding="8,2">
+                                        <CheckBox
+                                            Grid.Column="0"
+                                            IsChecked="{Binding IsSelected}"
+                                            CheckedChanged="OnGradeCheckedChanged"
+                                            Color="#5C52D5"
+                                            VerticalOptions="Center" />
+                                        <Label
+                                            Grid.Column="1"
+                                            Text="{Binding Name}"
+                                            FontSize="15"
+                                            TextColor="#1A1A1A"
+                                            VerticalOptions="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Start time -->
+                <Label Text="START TIME" FontSize="11" FontAttributes="Bold" TextColor="#999" Margin="0,8,0,0" />
+                <Border BackgroundColor="#EBEBEB" Stroke="Transparent" StrokeShape="RoundRectangle 8" Padding="12,4">
+                    <TimePicker
+                        Time="{Binding StartTime}"
+                        FontSize="16"
+                        TextColor="#1A1A1A"
+                        BackgroundColor="Transparent" />
+                </Border>
+
+                <!-- End time -->
+                <Label Text="END TIME" FontSize="11" FontAttributes="Bold" TextColor="#999" Margin="0,8,0,0" />
+                <Border BackgroundColor="#EBEBEB" Stroke="Transparent" StrokeShape="RoundRectangle 8" Padding="12,4">
+                    <TimePicker
+                        Time="{Binding EndTime}"
+                        FontSize="16"
+                        TextColor="#1A1A1A"
+                        BackgroundColor="Transparent" />
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Fixed bottom area: error + buttons (always visible) -->
+        <Grid Grid.Row="2" RowDefinitions="Auto,Auto" BackgroundColor="White">
+
+            <!-- Error banner (shown above buttons when validation fails) -->
+            <Border
+                Grid.Row="0"
+                BackgroundColor="#FFF3CD"
+                Stroke="Transparent"
+                StrokeShape="RoundRectangle 8"
+                Padding="12,8"
+                Margin="22,12,22,0"
+                IsVisible="{Binding IsErrorVisible}">
+                <Label
+                    Text="{Binding ErrorMessage}"
+                    TextColor="#856404"
+                    FontSize="14"
+                    HorizontalTextAlignment="Center" />
+            </Border>
+
+            <!-- Action buttons -->
+            <Grid Grid.Row="1" ColumnDefinitions="*,*" Padding="22,12,22,16" ColumnSpacing="12">
+                <Button
+                    Grid.Column="0"
+                    Text="Cancel"
+                    Command="{Binding CancelCommand}"
+                    BackgroundColor="Transparent"
+                    BorderColor="#999"
+                    BorderWidth="1.5"
+                    TextColor="#666"
+                    CornerRadius="8"
+                    HeightRequest="50" />
+                <Button
+                    Grid.Column="1"
+                    Text="Save Slot"
+                    Command="{Binding SaveCommand}"
+                    BackgroundColor="#5C52D5"
+                    TextColor="White"
+                    CornerRadius="8"
+                    HeightRequest="50" />
+            </Grid>
+        </Grid>
+
+        <!-- Busy overlay -->
+        <Grid Grid.RowSpan="3" IsVisible="{Binding IsBusy}">
+            <BoxView BackgroundColor="White" Opacity="0.85" HorizontalOptions="Fill" VerticalOptions="Fill" />
+            <ActivityIndicator IsRunning="True" Color="#5C52D5" WidthRequest="50" />
+        </Grid>
+
+    </Grid>
+</ContentPage>

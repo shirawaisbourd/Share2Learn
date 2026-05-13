@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Share2Learn.Views.PendingRequestsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Share2Learn.ViewModels"
+    NavigationPage.HasNavigationBar="False"
+    BackgroundColor="#F5F5F0">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Purple header -->
+        <VerticalStackLayout Grid.Row="0" BackgroundColor="#5C52D5" Padding="22,52,22,24" Spacing="0">
+            <Grid ColumnDefinitions="Auto,*">
+                <Label
+                    Grid.Column="0"
+                    Text="←"
+                    TextColor="White"
+                    FontSize="24"
+                    VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label
+                    Grid.Column="1"
+                    Text="Pending Requests"
+                    TextColor="White"
+                    FontSize="22"
+                    FontAttributes="Bold"
+                    Padding="12,0,0,0"
+                    VerticalOptions="Center" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Content -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="22,16" Spacing="12">
+
+                <!-- Request cards -->
+                <VerticalStackLayout
+                    BindableLayout.ItemsSource="{Binding Requests}"
+                    IsVisible="{Binding HasRequests}"
+                    Spacing="12">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:PendingRequestItem">
+                            <Border BackgroundColor="White" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="16,14">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="{Binding StudentName}" FontSize="17" FontAttributes="Bold" TextColor="#1A1A1A" />
+                                    <Label Text="{Binding Subject}" FontSize="14" TextColor="#5C52D5" FontAttributes="Bold" />
+                                    <HorizontalStackLayout Spacing="6">
+                                        <Label Text="{Binding DateLabel}" FontSize="13" TextColor="#888" />
+                                        <Label Text="·" FontSize="13" TextColor="#888" />
+                                        <Label Text="{Binding Time}" FontSize="13" TextColor="#888" />
+                                    </HorizontalStackLayout>
+                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,6,0,0">
+                                        <Button
+                                            Grid.Column="0"
+                                            Text="Approve"
+                                            Clicked="OnApproveTapped"
+                                            BackgroundColor="#2E7D32"
+                                            TextColor="White"
+                                            CornerRadius="8"
+                                            HeightRequest="44"
+                                            FontSize="15" />
+                                        <Button
+                                            Grid.Column="1"
+                                            Text="Decline"
+                                            Clicked="OnDeclineTapped"
+                                            BackgroundColor="#E53935"
+                                            TextColor="White"
+                                            CornerRadius="8"
+                                            HeightRequest="44"
+                                            FontSize="15" />
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <!-- Empty state -->
+                <Label
+                    Text="No pending requests"
+                    FontSize="15"
+                    TextColor="#999"
+                    HorizontalTextAlignment="Center"
+                    IsVisible="{Binding HasNoRequests}"
+                    Margin="0,40,0,0" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Loading overlay -->
+        <Grid Grid.Row="1" IsVisible="{Binding IsBusy}">
+            <BoxView BackgroundColor="#F5F5F0" Opacity="0.85" HorizontalOptions="Fill" VerticalOptions="Fill" />
+            <ActivityIndicator IsRunning="True" Color="#5C52D5" WidthRequest="50" />
+        </Grid>
+
+    </Grid>
+</ContentPage>

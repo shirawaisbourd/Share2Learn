@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Share2Learn.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    NavigationPage.HasNavigationBar="False"
+    BackgroundColor="White">
+
+    <Grid>
+
+        <VerticalStackLayout
+            Margin="30"
+            VerticalOptions="Center"
+            Spacing="0">
+
+            <Label
+                Text="Welcome back!"
+                HorizontalOptions="Center"
+                FontSize="16"
+                TextColor="#555"
+                Margin="0,0,0,4" />
+
+            <Label
+                Text="Sign In"
+                HorizontalOptions="Center"
+                FontSize="26"
+                FontAttributes="Bold"
+                TextColor="Black"
+                Margin="0,0,0,28" />
+
+            <Label
+                Text="Username or email"
+                FontSize="14"
+                TextColor="#333"
+                Margin="0,0,0,4" />
+
+            <Border
+                Margin="0,0,0,16"
+                Padding="14,12"
+                Stroke="#ccc"
+                StrokeShape="RoundRectangle 8"
+                StrokeThickness="1"
+                BackgroundColor="#F5F5F5">
+                <Entry
+                    FontSize="16"
+                    Keyboard="Email"
+                    Placeholder="your@email.com"
+                    PlaceholderColor="#aaa"
+                    ReturnType="Next"
+                    Text="{Binding UserEmail}"
+                    TextColor="Black"
+                    BackgroundColor="Transparent" />
+            </Border>
+
+            <Label
+                Text="Password"
+                FontSize="14"
+                TextColor="#333"
+                Margin="0,0,0,4" />
+
+            <Border
+                Margin="0,0,0,24"
+                Padding="14,12"
+                Stroke="#ccc"
+                StrokeShape="RoundRectangle 8"
+                StrokeThickness="1"
+                BackgroundColor="#F5F5F5">
+                <Entry
+                    FontSize="16"
+                    IsPassword="True"
+                    Placeholder="••••••••"
+                    PlaceholderColor="#aaa"
+                    Text="{Binding UserPassword}"
+                    TextColor="Black"
+                    BackgroundColor="Transparent"
+                    VerticalOptions="Center" />
+            </Border>
+
+            <Border
+                Margin="0,0,0,16"
+                Stroke="#ccc"
+                StrokeShape="RoundRectangle 8"
+                StrokeThickness="1"
+                BackgroundColor="White">
+                <Button
+                    Command="{Binding SignInCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="Black"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    HeightRequest="56"
+                    Text="Submit →"
+                    BorderWidth="0" />
+            </Border>
+
+            <Label
+                Margin="20"
+                FontSize="14"
+                Text="{Binding ErrorMessage}"
+                TextColor="Red"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="Don't have an account? Sign up"
+                FontSize="14"
+                TextColor="#4A90D9"
+                HorizontalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateToSignUpCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+
+        </VerticalStackLayout>
+
+        <Grid
+            HorizontalOptions="Fill"
+            IsVisible="{Binding IsBusy}"
+            VerticalOptions="Fill">
+            <BoxView
+                BackgroundColor="LightBlue"
+                HorizontalOptions="Fill"
+                Opacity="0.7"
+                VerticalOptions="Fill" />
+            <ActivityIndicator
+                IsRunning="True"
+                WidthRequest="100"
+                Color="Beige" />
+        </Grid>
+
+    </Grid>
+</ContentPage>

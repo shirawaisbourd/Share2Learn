@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Share2Learn.Views.RegisterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    NavigationPage.HasNavigationBar="False"
+    BackgroundColor="White">
+
+    <Grid>
+
+        <ScrollView>
+            <VerticalStackLayout Margin="30" Spacing="0">
+
+                <Label
+                    Text="Create an Account"
+                    HorizontalOptions="Center"
+                    FontSize="26"
+                    FontAttributes="Bold"
+                    TextColor="Black"
+                    Margin="0,30,0,28" />
+
+                <!-- Role selection -->
+                <HorizontalStackLayout Spacing="20" Margin="0,0,0,16">
+                    <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                        <RadioButton
+                            GroupName="Role"
+                            IsChecked="{Binding IsMentor}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Text="Mentor"
+                            FontSize="16"
+                            TextColor="#333"
+                            VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                        <RadioButton
+                            GroupName="Role"
+                            IsChecked="{Binding IsStudent}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Text="Student"
+                            FontSize="16"
+                            TextColor="#333"
+                            VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </HorizontalStackLayout>
+
+                <!-- First Name -->
+                <Label Text="First Name" FontSize="14" TextColor="#333" Margin="0,0,0,4" />
+                <Border
+                    Margin="0,0,0,16"
+                    Padding="14,12"
+                    Stroke="#ccc"
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="1"
+                    BackgroundColor="#F5F5F5">
+                    <Entry
+                        Placeholder="First Name"
+                        PlaceholderColor="#aaa"
+                        FontSize="16"
+                        TextColor="Black"
+                        BackgroundColor="Transparent"
+                        Text="{Binding FirstName}" />
+                </Border>
+
+                <!-- Last Name -->
+                <Label Text="Last Name" FontSize="14" TextColor="#333" Margin="0,0,0,4" />
+                <Border
+                    Margin="0,0,0,16"
+                    Padding="14,12"
+                    Stroke="#ccc"
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="1"
+                    BackgroundColor="#F5F5F5">
+                    <Entry
+                        Placeholder="Last Name"
+                        PlaceholderColor="#aaa"
+                        FontSize="16"
+                        TextColor="Black"
+                        BackgroundColor="Transparent"
+                        Text="{Binding LastName}" />
+                </Border>
+
+                <!-- Username -->
+                <Label Text="Username" FontSize="14" TextColor="#333" Margin="0,0,0,4" />
+                <Border
+                    Margin="0,0,0,16"
+                    Padding="14,12"
+                    Stroke="#ccc"
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="1"
+                    BackgroundColor="#F5F5F5">
+                    <Entry
+                        Placeholder="Username"
+                        PlaceholderColor="#aaa"
+                        FontSize="16"
+                        TextColor="Black"
+                        BackgroundColor="Transparent"
+                        Text="{Binding Username}" />
+                </Border>
+
+                <!-- Email -->
+                <Label Text="Email" FontSize="14" TextColor="#333" Margin="0,0,0,4" />
+                <Border
+                    Margin="0,0,0,16"
+                    Padding="14,12"
+                    Stroke="#ccc"
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="1"
+                    BackgroundColor="#F5F5F5">
+                    <Entry
+                        Placeholder="your@email.com"
+                        PlaceholderColor="#aaa"
+                        Keyboard="Email"
+                        FontSize="16"
+                        TextColor="Black"
+                        BackgroundColor="Transparent"
+                        Text="{Binding UserEmail}" />
+                </Border>
+
+                <!-- Password -->
+                <Label Text="Password" FontSize="14" TextColor="#333" Margin="0,0,0,4" />
+                <Border
+                    Margin="0,0,0,16"
+                    Padding="14,12"
+                    Stroke="#ccc"
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="1"
+                    BackgroundColor="#F5F5F5">
+                    <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                        <Entry
+                            Placeholder="••••••••"
+                            PlaceholderColor="#aaa"
+                            FontSize="16"
+                            TextColor="Black"
+                            BackgroundColor="Transparent"
+                            IsPassword="{Binding EntryAsPassword}"
+                            Text="{Binding UserPassword}" />
+                        <Image
+                            Grid.Column="1"
+                            Margin="5,0,0,0"
+                            Source="{Binding PasswordIconCode}"
+                            WidthRequest="24"
+                            HeightRequest="24"
+                            HorizontalOptions="End"
+                            VerticalOptions="Center">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding TogglePasswordCommand}" />
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </Grid>
+                </Border>
+
+                <!-- Confirm Password -->
+                <Label Text="Confirm Password" FontSize="14" TextColor="#333" Margin="0,0,0,4" />
+                <Border
+                    Margin="0,0,0,16"
+                    Padding="14,12"
+                    Stroke="#ccc"
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="1"
+                    BackgroundColor="#F5F5F5">
+                    <Entry
+                        Placeholder="Re-type Password"
+                        PlaceholderColor="#aaa"
+                        FontSize="16"
+                        TextColor="Black"
+                        BackgroundColor="Transparent"
+                        IsPassword="True"
+                        Text="{Binding ConfirmPassword}" />
+                </Border>
+
+                <!-- Grade level (Students only) -->
+                <VerticalStackLayout IsVisible="{Binding IsStudent}" Margin="0,0,0,16" Spacing="4">
+                    <Label Text="Grade level" FontSize="14" TextColor="#333" />
+                    <Border
+                        Stroke="#ccc"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="1"
+                        Padding="10,4"
+                        BackgroundColor="#F5F5F5">
+                        <Picker
+                            ItemsSource="{Binding GradeOptionsList}"
+                            SelectedItem="{Binding SelectedGrade}"
+                            Title="Select grade"
+                            TitleColor="#aaa"
+                            TextColor="Black"
+                            FontSize="16" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Grade levels I can teach (Mentors only) -->
+                <VerticalStackLayout IsVisible="{Binding IsMentor}" Margin="0,0,0,16" Spacing="4">
+                    <Label Text="Grade levels I can teach" FontSize="14" TextColor="#333" />
+                    <Border
+                        Stroke="#ccc"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="1"
+                        BackgroundColor="#F5F5F5"
+                        Padding="0">
+                        <VerticalStackLayout Spacing="0">
+                            <Grid ColumnDefinitions="*,Auto" Padding="12,10">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ToggleGradesCommand}" />
+                                </Grid.GestureRecognizers>
+                                <Label Grid.Column="0" Text="{Binding GradesDisplay}" FontSize="16" TextColor="#1A1A1A" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="{Binding GradesChevron}" FontSize="16" TextColor="#666" VerticalOptions="Center" />
+                            </Grid>
+                            <BoxView IsVisible="{Binding IsGradesExpanded}" HeightRequest="1" BackgroundColor="#D0D0D0" />
+                            <VerticalStackLayout
+                                IsVisible="{Binding IsGradesExpanded}"
+                                BindableLayout.ItemsSource="{Binding TeachableGradeItems}"
+                                Padding="4,4,4,8">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ColumnDefinitions="Auto,*" Padding="6,2">
+                                            <CheckBox
+                                                Grid.Column="0"
+                                                IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                Color="#5C52D5"
+                                                VerticalOptions="Center" />
+                                            <Label
+                                                Grid.Column="1"
+                                                Text="{Binding Name}"
+                                                FontSize="15"
+                                                TextColor="#1A1A1A"
+                                                VerticalOptions="Center" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Subjects I teach (Mentors only) -->
+                <VerticalStackLayout IsVisible="{Binding IsMentor}" Margin="0,0,0,16" Spacing="4">
+                    <Label Text="Subjects I teach" FontSize="14" TextColor="#333" />
+                    <Border
+                        Stroke="#ccc"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="1"
+                        BackgroundColor="#F5F5F5"
+                        Padding="0">
+                        <VerticalStackLayout Spacing="0">
+                            <Grid ColumnDefinitions="*,Auto" Padding="12,10">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ToggleSubjectsCommand}" />
+                                </Grid.GestureRecognizers>
+                                <Label Grid.Column="0" Text="{Binding SubjectsDisplay}" FontSize="16" TextColor="#1A1A1A" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="{Binding SubjectsChevron}" FontSize="16" TextColor="#666" VerticalOptions="Center" />
+                            </Grid>
+                            <BoxView IsVisible="{Binding IsSubjectsExpanded}" HeightRequest="1" BackgroundColor="#D0D0D0" />
+                            <VerticalStackLayout
+                                IsVisible="{Binding IsSubjectsExpanded}"
+                                BindableLayout.ItemsSource="{Binding SubjectItems}"
+                                Padding="4,4,4,8">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ColumnDefinitions="Auto,*" Padding="6,2">
+                                            <CheckBox
+                                                Grid.Column="0"
+                                                IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                Color="#5C52D5"
+                                                VerticalOptions="Center" />
+                                            <Label
+                                                Grid.Column="1"
+                                                Text="{Binding Name}"
+                                                FontSize="15"
+                                                TextColor="#1A1A1A"
+                                                VerticalOptions="Center" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Submit -->
+                <Border
+                    Margin="0,8,0,16"
+                    Stroke="#ccc"
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="1"
+                    BackgroundColor="White">
+                    <Button
+                        Command="{Binding SignUpCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="Black"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        HeightRequest="56"
+                        Text="Submit →"
+                        BorderWidth="0" />
+                </Border>
+
+                <!-- Already have an account -->
+                <Label
+                    Text="Already have an account? Sign in"
+                    FontSize="14"
+                    TextColor="#4A90D9"
+                    HorizontalOptions="Center"
+                    Margin="0,0,0,12">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToSignInCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <!-- Error message -->
+                <Label
+                    Margin="0,0,0,20"
+                    FontSize="14"
+                    HorizontalTextAlignment="Center"
+                    IsVisible="{Binding SignUpMessageVisible}"
+                    Text="{Binding ErrorMessage}"
+                    TextColor="Red" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid
+            HorizontalOptions="Fill"
+            IsVisible="{Binding IsBusy}"
+            VerticalOptions="Fill">
+            <BoxView
+                BackgroundColor="LightBlue"
+                HorizontalOptions="Fill"
+                Opacity="0.7"
+                VerticalOptions="Fill" />
+            <ActivityIndicator
+                IsRunning="True"
+                WidthRequest="100"
+                Color="Beige" />
+        </Grid>
+
+    </Grid>
+</ContentPage>
